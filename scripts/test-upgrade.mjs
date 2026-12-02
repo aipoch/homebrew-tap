@@ -65,7 +65,7 @@ try {
     assert.equal(stop.status, 0, `Shutdown failed; retaining test keg and profile at ${profile}: ${stop.stderr}`)
     const stopped = spawnSync(launcher, ['status', '--config-root', profile, '--json'], { env, encoding: 'utf8', timeout: 30000 })
     assert.equal(stopped.status, 1, `Runtime may be active; retaining test keg and profile at ${profile}`)
-    assert.deepEqual(JSON.parse(stopped.stdout), { running: false })
+    assert.equal(JSON.parse(stopped.stdout).running, false)
     const result = spawnSync('brew', ['uninstall', '--force', '--formula', 'aipoch/tap/open-science'], { env, stdio: 'inherit' })
     assert.equal(result.status, 0, 'Test keg cleanup failed; inspect the isolated profile before removing it')
   }

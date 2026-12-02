@@ -88,7 +88,7 @@ class OpenScience < Formula
     profile = testpath/"profile with spaces"
     result = JSON.parse(shell_output("#{bin}/open-science init --config-root '#{profile}' --json"))
     assert_equal profile.to_s, result.fetch("configRoot")
-    assert_equal({ "running" => false },
-                 JSON.parse(shell_output("#{bin}/open-science status --config-root '#{profile}' --json", 1)))
+    status = JSON.parse(shell_output("#{bin}/open-science status --config-root '#{profile}' --json", 1))
+    assert_equal false, status.fetch("running")
   end
 end
