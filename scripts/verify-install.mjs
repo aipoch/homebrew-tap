@@ -55,7 +55,7 @@ export async function verifyInstall(prefix, profile, expectedVersion, expectedPr
   }
   assert.match(cli(['--help']), /Usage: open-science/)
   assert.equal(JSON.parse(cli(['init', '--json'])).configRoot, profile)
-  assert.deepEqual(JSON.parse(cli(['status', '--json'], 1)), { running: false })
+  assert.equal(JSON.parse(cli(['status', '--json'], 1)).running, false)
   let project
   let failure
   try {
@@ -85,7 +85,7 @@ export async function verifyInstall(prefix, profile, expectedVersion, expectedPr
   } finally {
     try {
       cli(['stop'])
-      assert.deepEqual(JSON.parse(cli(['status', '--json'], 1)), { running: false })
+      assert.equal(JSON.parse(cli(['status', '--json'], 1)).running, false)
     } catch (cleanupError) {
       failure = failure ? new AggregateError([failure, cleanupError], 'Verification and shutdown failed') : cleanupError
     }

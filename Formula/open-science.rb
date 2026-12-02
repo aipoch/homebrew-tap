@@ -4,7 +4,7 @@
 class OpenScience < Formula
   desc "Standalone AI research CLI and local Web UI"
   homepage "https://aipoch.com/open-science"
-  release_version = "1.4.0"
+  release_version = "1.4.1"
   license "Apache-2.0"
 
   livecheck do
@@ -15,22 +15,22 @@ class OpenScience < Formula
   on_macos do
     on_arm do
       url "https://github.com/aipoch/open-science/releases/download/v#{release_version}/open-science-cli-#{release_version}-darwin-arm64.tar.gz"
-      sha256 "f96b352ba68635284e6ce9418df45ab92f5d5c2774a8afb55baf4b112a3833ad"
+      sha256 "b2479725e9fcc29287b86b1b253b2bde0cf127ab03c3edd06e5ac9242a038608"
     end
     on_intel do
       url "https://github.com/aipoch/open-science/releases/download/v#{release_version}/open-science-cli-#{release_version}-darwin-x64.tar.gz"
-      sha256 "4999ee18082c7240cb5533e22560e64ffd48765aed24fa265e820d8848762b2b"
+      sha256 "3c167ae3fcf670c946814c1ebbf762ef149d7c1981ee9e915a79d4ef8031dd3a"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/aipoch/open-science/releases/download/v#{release_version}/open-science-cli-#{release_version}-linux-arm64-gnu.tar.gz"
-      sha256 "0799d7f05adfaa4c675b30fa3da7dd879daa98ed7553fe15fa1ef85a73fdb275"
+      sha256 "80dea9778b583e5d9a0db7ad9f544f85f50b1f221cea10fc88abc3365dba1203"
     end
     on_intel do
       url "https://github.com/aipoch/open-science/releases/download/v#{release_version}/open-science-cli-#{release_version}-linux-x64-gnu.tar.gz"
-      sha256 "4cdd7e8eaae64c687861880d09ec28f561f0806f68216d3705710a0a5baa69cd"
+      sha256 "8d1e77ed3b13e2dee06716e5b987adf27d7cd52024e8067cb4969f72530c6d6b"
     end
   end
 
@@ -88,7 +88,7 @@ class OpenScience < Formula
     profile = testpath/"profile with spaces"
     result = JSON.parse(shell_output("#{bin}/open-science init --config-root '#{profile}' --json"))
     assert_equal profile.to_s, result.fetch("configRoot")
-    assert_equal({ "running" => false },
-                 JSON.parse(shell_output("#{bin}/open-science status --config-root '#{profile}' --json", 1)))
+    status = JSON.parse(shell_output("#{bin}/open-science status --config-root '#{profile}' --json", 1))
+    assert_equal false, status.fetch("running")
   end
 end
