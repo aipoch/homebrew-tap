@@ -4,7 +4,7 @@
 class OpenScience < Formula
   desc "Standalone AI research CLI and local Web UI"
   homepage "https://aipoch.com/open-science"
-  release_version = "1.4.2"
+  release_version = "1.4.3"
   license "Apache-2.0"
 
   livecheck do
@@ -15,22 +15,22 @@ class OpenScience < Formula
   on_macos do
     on_arm do
       url "https://github.com/aipoch/open-science/releases/download/v#{release_version}/open-science-cli-#{release_version}-darwin-arm64.tar.gz"
-      sha256 "30dabc009a1d6c51928a662852a57b68ddd55fd7d651d652e40872727d7f0817"
+      sha256 "7f641ccddb8d2513721341892dee22d035c5015de156f405b14b5162f02e3b1c"
     end
     on_intel do
       url "https://github.com/aipoch/open-science/releases/download/v#{release_version}/open-science-cli-#{release_version}-darwin-x64.tar.gz"
-      sha256 "9ed2a4ed664aa3139390f4c6dd67947bc418c45989b5de817bde80a91cd05c51"
+      sha256 "23e068b2617a42c0ad7f49d658c94a78fb986fcd212dcad1d1630fa2ac34338e"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/aipoch/open-science/releases/download/v#{release_version}/open-science-cli-#{release_version}-linux-arm64-gnu.tar.gz"
-      sha256 "c3066ca4ba25660088cd0697e68db8d16512b243fc8a253970e409b50104ef4d"
+      sha256 "6641be7e85d105af49f363844b00760717e477be09adb3a42b6bb4a2cb6c271c"
     end
     on_intel do
       url "https://github.com/aipoch/open-science/releases/download/v#{release_version}/open-science-cli-#{release_version}-linux-x64-gnu.tar.gz"
-      sha256 "7dc64fb7f4eb2d4250489ba18a047104cf4fb8406e9c005b53cbbe3a2b1b5d7c"
+      sha256 "7975149bc0ed6eaf8e5990f749c44796858d19e0d7db5e9bd32816aeb90d4299"
     end
   end
 
